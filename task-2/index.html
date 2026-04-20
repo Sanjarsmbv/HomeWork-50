@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport"
+            content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <title>Porsche</title>
+        <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+        <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+        <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div id="app"></div>
+
+        <script type="text/babel">
+            const root = document.getElementById('app');
+
+            const Header = props => {
+                return (
+                    <header className="header">
+                        <div>
+                            <span className="logo">{props.logo}</span>
+                        </div>
+                        <nav className="nav">
+                            <ul>
+                                <li><a href="#">{props.nav1}</a></li>
+                                <li><a href="#">{props.nav2}</a></li>
+                                <li><a href="#">{props.nav3}</a></li>
+                                <li><a href="#">{props.nav4}</a></li>
+                            </ul>
+                        </nav>
+                    </header>
+                )
+            };
+
+            const Sidebar = props => {
+                return (
+                    <aside className="sidebar">
+                        <nav>
+                            <ul className="model-list">
+                                <li>{props.name}</li>
+                                <li><a href="https://ru.wikipedia.org/wiki/Porsche_718">{props.model1}</a></li>
+                                <li><a href="https://ru.wikipedia.org/wiki/Porsche_911">{props.model2}</a></li>
+                                <li><a href="https://ru.wikipedia.org/wiki/Porsche_Taycan">{props.model3}</a></li>
+                                <li><a href="https://ru.wikipedia.org/wiki/Porsche_Panamera">{props.model4}</a></li>
+                                <li><a href="https://ru.wikipedia.org/wiki/Porsche_Macan">{props.model5}</a></li>
+                                <li><a href="https://ru.wikipedia.org/wiki/Porsche_Cayenne">{props.model6}</a></li>
+                            </ul>
+                        </nav>
+                    </aside>
+                )
+            };
+
+            const Content = props => {
+                return (
+                    <div className="content-block">
+                        <img src={props.img} alt="content-logo" className="content-logo"/>
+                        <h1 className="description-title">{props.descriptionTitle}</h1>
+                        <p className="description">{props.description}</p>
+                    </div>
+                )
+            };
+
+            const Footer = props => {
+                return (
+                    <footer className="footer">
+                        <span><a href="#">{props.privacy}</a></span>
+                        <span><a href="#">{props.copy}</a></span>
+                    </footer>
+                )
+            };
+
+            const Components = (
+                <div className="container">
+                    <Header logo='PORSCHE' nav1='Main' nav2='Our products' nav3='Our services' nav4='About us'/>
+                    <div className="sidebar-and-content">
+                        <Sidebar name='Models' model1='718' model2='911' model3='Taycan' model4='Panamera' model5='Macan' model6='Cayenne'/>
+                        <Content img='https://logo-teka.com/wp-content/uploads/2025/06/porsche-crest-logo.png' descriptionTitle='Description' description="
+                            Dr. Ing. h.c. F. Porsche AG, commonly known as Porsche, is a German
+                            automobile manufacturer specializing in luxury, high-performance sports
+                            cars, SUVs and sedans, headquartered in Stuttgart, Baden-Württemberg,
+                            Germany. The company is owned by Volkswagen AG, a controlling stake of
+                            which is owned by Porsche Automobil Holding SE, usually shortened to
+                            Porsche SE. Porsche's current lineup includes the 911, Panamera, Macan,
+                            Cayenne, and Taycan.
+                            The origins of the company date to the 1930s when German Bohemian automotive
+                            engineer Ferdinand Porsche founded Porsche with Adolf Rosenberger,
+                            a key figure in the creation of German automotive manufacturer and Audi
+                            precursor Auto Union, and Austrian businessman Anton Piëch, who was,
+                            at the time, also Ferdinand Porsche's son in law. In its early days, it
+                            was contracted by the German government to create a vehicle for the masses,
+                            which later became the Volkswagen Beetle. After World War II, when
+                            Ferdinand, a member of both the Nazi Party and the SS, would be arrested
+                            for war crimes, his son Ferry Porsche, an SS volunteer, began building
+                            his own car, which would result in the Porsche 356.
+                            In 2009, Porsche entered an agreement with Volkswagen to create an 'integrated
+                            working group' by merging the two companies' car manufacturing operations.
+                            By 2015, Porsche SE, the holding company spun off from the original
+                            Porsche firm, had a controlling interest in the Volkswagen Group, which
+                            included Audi and Lamborghini as subsidiaries.
+                        "/>
+                    </div>
+                    <Footer privacy='Privacy Policy' copy='Copyright ©'/>
+                </div>
+            );
+
+            ReactDOM.createRoot(root).render(Components);
+        </script>
+    </body>
+</html>
