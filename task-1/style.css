@@ -1,0 +1,40 @@
+body {
+    font-family: "Roboto", sans-serif;
+    font-optical-sizing: auto;
+    margin: 0;
+}
+
+.container {
+    max-width: 1500px;
+    margin: 110px auto 0;
+    display: flex;
+    justify-content: space-between;
+}
+
+.movie-card {
+    background-color: gainsboro;
+    border-radius: 5px;
+    padding-bottom: 20px;
+}
+
+.card-poster {
+    max-width: 400px;
+    border: 2px solid black;
+    border-bottom: none;
+    border-radius: 5px 5px 0 0;
+}
+
+.card-name {
+    text-align: center;
+    margin: 10px 0 10px;
+    font-size: 30px;
+    font-weight: 500;
+}
+
+.card-year {
+    display: block;
+    text-align: center;
+    font-size: 24px;
+    font-weight: 400;
+    margin: 0;
+}

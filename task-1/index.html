@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport"
+            content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <title>Фильмы</title>
+        <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+        <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+        <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div id="app"></div>
+
+        <script type="text/babel">
+            const root = document.getElementById('app');
+
+            const Movie = ({ name, year, poster }) => {
+                return (
+                    <div className="movie-card">
+                        <img src={poster} alt={'Poster of ' + name} className="card-poster"/>
+                        <h1 className="card-name">{name}</h1>
+                        <span className="card-year">{year} г.</span>
+                    </div>
+                );
+            };
+
+            const Movies = (
+                <div className="container">
+                    <Movie name="1+1" year={2011} poster="https://avatars.mds.yandex.net/get-kinopoisk-image/10900341/caf9f155-1a19-42f1-a0f3-9c8773e9083e/600x900"/>
+                    <Movie name="Форрест Гамп" year={1994} poster="https://avatars.mds.yandex.net/get-kinopoisk-image/1599028/3560b757-9b95-45ec-af8c-623972370f9d/600x900"/>
+                    <Movie name="Большой куш" year={2000} poster="https://avatars.mds.yandex.net/get-kinopoisk-image/4303601/47fe48f6-ff17-4411-a12f-d337bea2639d/600x900"/>
+                </div>
+            )
+
+            ReactDOM.createRoot(root).render(Movies);
+        </script>
+    </body>
+</html>
